@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Подборка проектов домов</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #222;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ─── ОБЩИЕ ─── */
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 40px;
+  }
+
+  section {
+    margin-bottom: 72px;
+  }
+
+  /* ─── ОРИЕНТИРЫ ─── */
+  .orientiry-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .orientir-item {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .orientir-item img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+    display: block;
+    cursor: zoom-in;
+    transition: box-shadow 0.2s;
+  }
+
+  .orientir-item img:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .orientir-caption {
+    margin-top: 14px;
+    width: 100%;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .orientir-caption strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+  }
+
+  .orientir-caption ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .orientir-caption li {
+    margin-bottom: 2px;
+  }
+
+  .common-advantages {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .common-advantages strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .common-advantages ul {
+    text-align: left;
+    display: inline-block;
+    padding-left: 18px;
+  }
+
+  .common-advantages li {
+    margin-bottom: 4px;
+  }
+
+  /* ─── ПРОЕКТЫ ─── */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 40px 0;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .project-card:last-child {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* Левая колонка */
+  .project-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .project-main-img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.10);
+    cursor: zoom-in;
+    display: block;
+    transition: box-shadow 0.2s;
+  }
+
+  .project-main-img:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .project-name {
+    font-size: 14px;
+    color: #888;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Правая колонка */
+  .project-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .project-plan-img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.10);
+    cursor: zoom-in;
+    display: block;
+    transition: box-shadow 0.2s;
+  }
+
+  .project-plan-img:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .project-extra {
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+  }
+
+  /* ─── ЛАЙТБОКС ─── */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #lightbox.active {
+    display: flex;
+  }
+
+  #lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #lightbox-img {
+    max-width: 85vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    display: block;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .lb-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    font-size: 32px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 1010;
+    line-height: 1;
+  }
+
+  .lb-btn:hover { background: rgba(255,255,255,0.30); }
+
+  #lb-prev { left: 20px; }
+  #lb-next { right: 20px; }
+
+  #lb-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 1010;
+  }
+
+  #lb-close:hover { background: rgba(255,255,255,0.30); }
+
+  #lb-counter {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    z-index: 1010;
+  }
+
+  /* ─── ЛАЙТБОКС ПЛАНИРОВКИ ─── */
+  #plan-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  #plan-lightbox.active {
+    display: flex;
+  }
+
+  #plan-lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    object-fit: contain;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ═══════════════ ОРИЕНТИРЫ ═══════════════ -->
+  <section>
+    <h2 class="section-title">Ориентиры</h2>
+
+    <div class="orientiry-grid">
+
+      <div class="orientir-item">
+        <img src="images/orientir_almaz.png" alt="Алмаз" onclick="openPlan(this)">
+        <div class="orientir-caption">
+          <strong>Преимущества «Алмаз»:</strong>
+          <ul>
+            <li>Два санузла</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="orientir-item">
+        <img src="images/orientir_gra.png" alt="грА" onclick="openPlan(this)">
+        <div class="orientir-caption">
+          <strong>Преимущества «грА»:</strong>
+          <ul>
+            <li>Бойлерная — вход с тамбура</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="common-advantages">
+      <strong>Общие преимущества:</strong>
+      <ul>
+        <li>Зонирование тихой и шумной зоны. Сгруппированные спальни / кухня-гостиная.</li>
+        <li>Тамбур отделён от холла.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ПРОЕКТЫ ═══════════════ -->
+  <section>
+    <h2 class="section-title">Проекты</h2>
+
+    <div class="projects-list">
+
+      <!-- p01 — ДП 1 - 84m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p01_main.png"
+               alt="ДП 1 - 84m²"
+               data-slides='["images/p01_main.png","images/p01_slide2.png","images/p01_slide3.jpg","images/p01_slide4.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">ДП 1 — 84 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p01_plan.png" alt="Планировка ДП 1" onclick="openPlan(this)">
+          <div class="project-extra">раздельный с/у, большое тех пом</div>
+        </div>
+      </div>
+
+      <!-- p02 — ДП 2 - 84m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p02_main.webp"
+               alt="ДП 2 - 84m²"
+               data-slides='["images/p02_main.webp","images/p02_slide2.jpg","images/p02_slide3.jpg","images/p02_slide4.jpg","images/p02_slide5.jpg","images/p02_slide6.jpg","images/p02_slide7.jpg","images/p02_slide8.jpg","images/p02_slide9.jpg"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">ДП 2 — 84 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p02_plan.png" alt="Планировка ДП 2" onclick="openPlan(this)">
+          <div class="project-extra">терраса</div>
+        </div>
+      </div>
+
+      <!-- p03 — СД 1 - 79m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p03_main.jpg"
+               alt="СД 1 - 79m²"
+               data-slides='["images/p03_main.jpg","images/p03_slide2.jpg","images/p03_slide3.jpg","images/p03_slide4.jpg"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">СД 1 — 79 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p03_plan.png" alt="Планировка СД 1" onclick="openPlan(this)">
+          <div class="project-extra">терраса</div>
+        </div>
+      </div>
+
+      <!-- p04 — СД доп 1 - 81m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p04_main.png"
+               alt="СД доп 1 - 81m²"
+               data-slides='["images/p04_main.png","images/p04_slide2.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">СД доп 1 — 81 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p04_plan.png" alt="Планировка СД доп 1" onclick="openPlan(this)">
+          <div class="project-extra">2 с/у, кладовая, терраса</div>
+        </div>
+      </div>
+
+      <!-- p05 — AC 1 - 80m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p05_main.png"
+               alt="AC 1 - 80m²"
+               data-slides='["images/p05_main.png","images/p05_slide2.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">АС 1 — 80 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p05_plan.png" alt="Планировка АС 1" onclick="openPlan(this)">
+          <div class="project-extra">1 с/у раздельный</div>
+        </div>
+      </div>
+
+      <!-- p06 — AC 2 - 84m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p06_main.png"
+               alt="AC 2 - 84m²"
+               data-slides='["images/p06_main.png","images/p06_slide2.png","images/p06_slide3.png","images/p06_slide4.png","images/p06_slide5.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">АС 2 — 84 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p06_plan.png" alt="Планировка АС 2" onclick="openPlan(this)">
+          <div class="project-extra">терраса</div>
+        </div>
+      </div>
+
+      <!-- p07 — AC 3 - 90m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p07_main.png"
+               alt="AC 3 - 90m²"
+               data-slides='["images/p07_main.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">АС 3 — 90 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p07_plan.png" alt="Планировка АС 3" onclick="openPlan(this)">
+          <div class="project-extra">кладовка</div>
+        </div>
+      </div>
+
+      <!-- p08 — AC 4 - 91m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p08_main.png"
+               alt="AC 4 - 91m²"
+               data-slides='["images/p08_main.png","images/p08_slide2.png","images/p08_slide3.png","images/p08_slide4.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">АС 4 — 91 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p08_plan.png" alt="Планировка АС 4" onclick="openPlan(this)">
+          <div class="project-extra">спальни сгруппированы</div>
+        </div>
+      </div>
+
+      <!-- p09 — AC 5 - 93m² -->
+      <div class="project-card">
+        <div class="project-left">
+          <img class="project-main-img"
+               src="images/p09_main.png"
+               alt="AC 5 - 93m²"
+               data-slides='["images/p09_main.png","images/p09_slide2.png"]'
+               onclick="openLightbox(this)">
+          <div class="project-name">АС 5 — 93 м²</div>
+        </div>
+        <div class="project-right">
+          <img class="project-plan-img" src="images/p09_plan.png" alt="Планировка АС 5" onclick="openPlan(this)">
+          <div class="project-extra">2 с/у, терраса</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<!-- ═══════════════ ЛАЙТБОКС (слайдер) ═══════════════ -->
+<div id="lightbox" onclick="lbBgClick(event)">
+  <div id="lightbox-inner">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <button class="lb-btn" id="lb-prev" onclick="lbStep(-1)" title="Назад">&#8592;</button>
+  <button class="lb-btn" id="lb-next" onclick="lbStep(1)"  title="Вперёд">&#8594;</button>
+  <button id="lb-close" onclick="closeLightbox()" title="Закрыть">&#10005;</button>
+  <div id="lb-counter"></div>
+</div>
+
+<!-- ═══════════════ ЛАЙТБОКС (планировка) ═══════════════ -->
+<div id="plan-lightbox" onclick="closePlan()">
+  <img id="plan-img" src="" alt="">
+</div>
+
+<script>
+  /* ─── LIGHTBOX (слайдер) ─── */
+  let lbSlides = [];
+  let lbIndex  = 0;
+
+  function openLightbox(imgEl) {
+    lbSlides = JSON.parse(imgEl.dataset.slides);
+    lbIndex  = 0;
+    lbShow();
+    document.getElementById('lightbox').classList.add('active');
+    document.addEventListener('keydown', lbKey);
+  }
+
+  function lbShow() {
+    const img = document.getElementById('lightbox-img');
+    img.src = lbSlides[lbIndex];
+
+    const counter = document.getElementById('lb-counter');
+    if (lbSlides.length > 1) {
+      counter.textContent = (lbIndex + 1) + ' / ' + lbSlides.length;
+    } else {
+      counter.textContent = '';
+    }
+
+    document.getElementById('lb-prev').style.display = lbSlides.length > 1 ? 'flex' : 'none';
+    document.getElementById('lb-next').style.display = lbSlides.length > 1 ? 'flex' : 'none';
+  }
+
+  function lbStep(dir) {
+    lbIndex = (lbIndex + dir + lbSlides.length) % lbSlides.length;
+    lbShow();
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.removeEventListener('keydown', lbKey);
+  }
+
+  function lbBgClick(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+
+  function lbKey(e) {
+    if (e.key === 'ArrowLeft')  lbStep(-1);
+    if (e.key === 'ArrowRight') lbStep(1);
+    if (e.key === 'Escape')     closeLightbox();
+  }
+
+  /* ─── LIGHTBOX (планировка) ─── */
+  function openPlan(imgEl) {
+    document.getElementById('plan-img').src = imgEl.src;
+    document.getElementById('plan-lightbox').classList.add('active');
+    document.addEventListener('keydown', planKey);
+  }
+
+  function closePlan() {
+    document.getElementById('plan-lightbox').classList.remove('active');
+    document.removeEventListener('keydown', planKey);
+  }
+
+  function planKey(e) {
+    if (e.key === 'Escape') closePlan();
+  }
+</script>
+
+</body>
+</html>
